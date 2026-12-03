@@ -23,6 +23,8 @@ runtime:
         // console.log("Response URL:", responseUrl);
     - type: tests
       code: |-
+        // Chai syntax
+
         const body = res.getBody();
 
         test("Response should have correct structure", () => {
@@ -81,6 +83,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: |-
   ## 🐶 Dog Facts API
