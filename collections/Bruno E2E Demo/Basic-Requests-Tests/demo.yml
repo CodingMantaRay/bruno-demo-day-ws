@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: https://api.example.com/submit
+  url: https://jsonplaceholder.typicode.com/users
   body:
     type: form-urlencoded
     data:
@@ -16,7 +16,7 @@ http:
   auth:
     type: apikey
     key: x-api-key
-    value: "{{api-key}}"
+    value: "{{env-ApiKey}}"
     placement: header
 
 runtime:
@@ -33,8 +33,8 @@ runtime:
         bru.setVar("token", res.body.token);
     - type: tests
       code: |-
-        test("should return 200", function() {
-          expect(res.status).to.equal(200);
+        test("should return 201", function() {
+          expect(res.status).to.equal(201);
         });
   assertions:
     - expression: res.status
@@ -48,6 +48,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: |-
   # User Creation API

@@ -15,10 +15,19 @@ variables:
     value: tokenEnvironment
   - secret: true
     name: mongodb
+    description: ""
   - secret: true
     name: news-api-key
+    description: ""
   - secret: true
     name: baseUrl
     disabled: true
+    description: ""
   - secret: true
     name: reqres-api-key
+    description: ""
+externalSecrets:
+  type: azure-key-vault
+  variables:
+    - name: azure-keys
+      vaultName: Demo-James
